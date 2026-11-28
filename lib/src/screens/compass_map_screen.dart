@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import '../services/location_service.dart';
 import '../widgets/compass_info_panel_widget.dart';
 import '../widgets/compass_status_widgets.dart';
+import '../widgets/compass_user_marker_widget.dart';
 import '../widgets/floating_compass_widget.dart';
 
 class CompassMapScreen extends StatefulWidget {
@@ -154,11 +155,8 @@ class _CompassMapView extends StatelessWidget {
                       point: currentPosition,
                       width: 60,
                       height: 60,
-                      child: const Icon(
-                        Icons.navigation,
-                        color: Colors.blueAccent,
-                        size: 44,
-                      ),
+                      // A seta gira conforme a direção (heading) do aparelho
+                      child: CompassUserMarkerWidget(heading: heading),
                     ),
                   ],
                 ),
