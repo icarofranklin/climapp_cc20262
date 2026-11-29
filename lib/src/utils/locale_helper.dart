@@ -30,6 +30,11 @@ class LocaleHelper {
     'AU': 'Austrália 🇦🇺',
   };
 
+  static String getCountryNameByCode(String code) {
+    final upper = code.toUpperCase().trim();
+    return _countryMap[upper] ?? upper;
+  }
+
   /// Retorna o país a partir da localização do usuário. Se a permissão for
   /// negada, o GPS estiver desligado ou não houver internet, usa o país do
   /// idioma do aparelho.

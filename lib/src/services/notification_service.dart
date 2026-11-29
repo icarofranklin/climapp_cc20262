@@ -89,10 +89,13 @@ class NotificationService {
     });
 
     // Cenário: Terminated (App fechado e aberto pelo clique na notificação)
+    // Aguarda o primeiro frame para garantir que o MaterialApp/Navigator exista.
     _fcm.getInitialMessage().then((RemoteMessage? message) {
       if (message != null) {
         debugPrint('App inicializado a partir de notificação: ${message.data}');
-        _handleDeepLink(message);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _handleDeepLink(message);
+        });
       }
     });
   }

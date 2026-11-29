@@ -49,6 +49,9 @@ dependencies:
   path: ^1.9.1
   cached_network_image: ^4.0.7
   flutter_cache_manager: ^3.5.0
+  flutter_map_cache: ^1.5.2
+  dio_cache_interceptor_file_store: ^1.2.3
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
